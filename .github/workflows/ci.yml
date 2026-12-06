@@ -1,26 +1,31 @@
+
 name: HTML Website CI
 
 on:
   push:
     branches:
       - main
+
   pull_request:
     branches:
-      -main
+      - main
 
 jobs:
   check-html:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout respository 
-        users: actions/checkout@v4
+      # Step 1: Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
+      # Step 2: Check HTML file
       - name: Check HTML file
         run: |
           test -f index.html
           echo "Success! index.html exists."
 
-
+      # Step 3: Display success message
       - name: Display success message
-        run: echo "CI workflow completed succesfully!"
+        run: echo "CI workflow completed successfully!"
+
